@@ -159,8 +159,8 @@ const experiences = <Experience>[
     bullets: [
       'Migrei apps Android nativos (Java) para Flutter, unificando Android e iOS '
           'em uma única base de código.',
-      'Mantive apps legados em Java em produção, corrigindo bugs críticos e '
-          'melhorando a estabilidade.',
+      'Mantive em produção o app ACE, legado em Java, corrigindo bugs críticos '
+          'e melhorando a estabilidade.',
     ],
   ),
 ];
