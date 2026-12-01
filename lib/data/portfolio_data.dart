@@ -8,8 +8,9 @@ class Profile {
     required this.name,
     required this.role,
     required this.headline,
+    required this.location,
     required this.about,
-    required this.skills,
+    required this.highlights,
     required this.githubUrl,
     this.linkedinUrl,
     this.email,
@@ -19,12 +20,60 @@ class Profile {
   final String name;
   final String role;
   final String headline;
+  final String location;
   final String about;
-  final List<String> skills;
+
+  /// Números/destaques curtos exibidos no topo (ex.: "5+ | anos com Flutter").
+  final List<Highlight> highlights;
   final String githubUrl;
   final String? linkedinUrl;
   final String? email;
   final String? resumeUrl;
+}
+
+class Highlight {
+  const Highlight(this.value, this.label);
+
+  final String value;
+  final String label;
+}
+
+class Experience {
+  const Experience({
+    required this.company,
+    required this.role,
+    required this.period,
+    required this.bullets,
+    this.current = false,
+  });
+
+  final String company;
+  final String role;
+  final String period;
+  final List<String> bullets;
+  final bool current;
+}
+
+class SkillGroup {
+  const SkillGroup(this.title, this.icon, this.items);
+
+  final String title;
+  final IconData icon;
+  final List<String> items;
+}
+
+class Education {
+  const Education({
+    required this.title,
+    required this.institution,
+    required this.period,
+    required this.icon,
+  });
+
+  final String title;
+  final String institution;
+  final String period;
+  final IconData icon;
 }
 
 class Project {
@@ -53,28 +102,26 @@ class Project {
   final bool highlight;
 }
 
-// TODO(JMGatsDev): preencher link do currículo.
+// TODO(JMGatsDev): preencher link do currículo (resumeUrl).
 const profile = Profile(
   name: 'João Marcos Gatis',
-  role: 'Desenvolvedor Flutter',
-  headline: 'Crio apps mobile bonitos, rápidos e bem arquitetados com Flutter.',
+  role: 'Desenvolvedor Mobile Flutter',
+  headline:
+      'Mais de 5 anos criando apps Flutter para Android e iOS, '
+      'da arquitetura à publicação na Google Play e na App Store.',
+  location: 'Salvador – BA',
   about:
-      'Sou desenvolvedor mobile focado em Flutter e Dart. Tenho experiência com '
-      'gerenciamento de estado (Bloc, GetX), arquitetura (MVC, Flutter Modular), '
-      'consumo de APIs REST com Dio, autenticação com refresh token, Firebase e '
-      'bancos locais como Isar. Também já desenvolvi para Android nativo com Java.',
-  skills: [
-    'Flutter',
-    'Dart',
-    'Bloc',
-    'GetX',
-    'Flutter Modular',
-    'Firebase',
-    'Isar',
-    'Dio / REST',
-    'Java',
-    'Android',
-    'Git',
+      'Sou desenvolvedor mobile com mais de 5 anos de experiência em Flutter e '
+      'Dart, atuando no ciclo completo de aplicativos Android e iOS. Trabalho com '
+      'Clean Architecture, MVVM e BLoC/Cubit, integração de APIs REST, Firebase e '
+      'Google Maps, e já migrei apps Android nativos (Java) para Flutter.\n\n'
+      'No dia a dia, atuo em times ágeis, faço code review, apoio desenvolvedores '
+      'juniores e participo do levantamento de requisitos diretamente com clientes, '
+      'transformando necessidades de negócio em funcionalidades do app.',
+  highlights: [
+    Highlight('5+', 'anos com Flutter'),
+    Highlight('Android + iOS', 'uma base de código'),
+    Highlight('Play + App Store', 'apps publicados'),
   ],
   githubUrl: 'https://github.com/JMGatsDev',
   linkedinUrl: 'https://www.linkedin.com/in/joaomarcosgatis/',
@@ -82,13 +129,113 @@ const profile = Profile(
   resumeUrl: null,
 );
 
+const experiences = <Experience>[
+  Experience(
+    company: 'Solos Brasil',
+    role: 'Desenvolvedor Mobile Flutter',
+    period: 'Mar/2021 – Atual',
+    current: true,
+    bullets: [
+      'Desenvolvo e mantenho apps Flutter para Android e iOS, da arquitetura à '
+          'publicação nas lojas, para clientes de marketplace de serviços e coleta '
+          'de dados operacional.',
+      'Contribuo nas decisões de arquitetura (MVVM + BLoC, Flutter Modular, '
+          'Provider) e na definição dos padrões de código do time.',
+      'Faço code review dos pull requests, garantindo Clean Code, SOLID e a '
+          'arquitetura definida, e apoio o desenvolvimento de devs juniores.',
+      'Desenvolvi a busca de prestadores de serviço por geolocalização com Google '
+          'Maps e APIs REST, funcionalidade central de um app de marketplace.',
+      'Integrei Firebase (Auth, Cloud Messaging e Storage) para autenticação, '
+          'notificações push e upload de arquivos.',
+      'Internacionalizei um app para 3 idiomas (l10n), preparando-o para outros mercados.',
+      'Participo do levantamento de requisitos com clientes e trabalho em sprints '
+          'com Scrum/Kanban.',
+    ],
+  ),
+  Experience(
+    company: 'Horizon – Inovação e Tecnologia',
+    role: 'Desenvolvedor Mobile Flutter/Android (Freelancer)',
+    period: 'Set/2024 – Mar/2025',
+    bullets: [
+      'Migrei apps Android nativos (Java) para Flutter, unificando Android e iOS '
+          'em uma única base de código.',
+      'Mantive apps legados em Java em produção, corrigindo bugs críticos e '
+          'melhorando a estabilidade.',
+    ],
+  ),
+];
+
+const skillGroups = <SkillGroup>[
+  SkillGroup('Mobile', Icons.smartphone, [
+    'Flutter',
+    'Dart',
+    'Android nativo (Java)',
+    'iOS (via Flutter)',
+  ]),
+  SkillGroup('Arquitetura', Icons.account_tree_outlined, [
+    'Clean Architecture',
+    'MVVM',
+    'MVC',
+    'SOLID',
+    'Clean Code',
+  ]),
+  SkillGroup('Gerência de estado', Icons.sync_alt, [
+    'BLoC/Cubit',
+    'Provider',
+    'Flutter Modular',
+    'GetX',
+    'Riverpod',
+  ]),
+  SkillGroup('Integrações', Icons.hub_outlined, [
+    'APIs REST',
+    'Google Maps API',
+    'Firebase Auth',
+    'Cloud Messaging',
+    'Firebase Storage',
+    'Internacionalização (l10n)',
+  ]),
+  SkillGroup('Ferramentas e processos', Icons.build_outlined, [
+    'Git',
+    'GitLab',
+    'Code review',
+    'Scrum',
+    'Kanban',
+    'Google Play e App Store',
+  ]),
+  SkillGroup('Idiomas', Icons.translate, [
+    'Português (nativo)',
+    'Inglês (intermediário)',
+  ]),
+];
+
+const education = <Education>[
+  Education(
+    title: 'Bacharelado em Engenharia de Software',
+    institution: 'UCSal – Universidade Católica do Salvador',
+    period: '2019 – 2025',
+    icon: Icons.school_outlined,
+  ),
+  Education(
+    title: 'Academia do Flutter',
+    institution: 'Curso',
+    period: '2024',
+    icon: Icons.workspace_premium_outlined,
+  ),
+  Education(
+    title: 'Criação de Apps Android/iOS/Web com Flutter',
+    institution: 'Udemy',
+    period: '2021',
+    icon: Icons.workspace_premium_outlined,
+  ),
+];
+
 const projects = <Project>[
   Project(
     title: 'Catálogo de Filmes',
     description:
-        'Busca rápida de filmes com detalhes de sinopse, elenco e avaliações. '
-        'Projeto onde aprofundei o uso do GetX para estado, rotas e ciclo de vida.',
-    tags: ['Flutter', 'GetX', 'API REST'],
+        'Filmes populares e mais bem avaliados da API do TMDB, com busca, filtro '
+        'por gênero, login Google e favoritos no Firestore.',
+    tags: ['Flutter', 'GetX', 'Firebase', 'API REST'],
     repoUrl: 'https://github.com/JMGatsDev/Catalogo-de-Filmes',
     icon: Icons.movie,
     highlight: true,
@@ -96,19 +243,19 @@ const projects = <Project>[
   Project(
     title: 'DW Barbershop',
     description:
-        'App para barbearias controlarem agendamentos de corte e barba, '
-        'quem está trabalhando no dia e o histórico de clientes de cada barbeiro.',
-    tags: ['Flutter', 'Agendamento', 'Gestão'],
+        'Gestão de barbearia: cadastro da equipe, agenda de cada barbeiro e '
+        'agendamento de clientes, com perfis de administrador e colaborador.',
+    tags: ['Flutter', 'Riverpod', 'MVVM', 'Dio'],
     repoUrl: 'https://github.com/JMGatsDev/dw_barbershop',
     icon: Icons.content_cut,
     highlight: true,
   ),
   Project(
-    title: 'Timer',
+    title: 'Job Timer',
     description:
-        'Controle de tempo por projeto e tarefa: iniciar, pausar e finalizar '
-        'cronômetros, registrar horas e gerar relatórios de produtividade.',
-    tags: ['Flutter', 'Modular', 'Bloc', 'Firebase', 'Isar'],
+        'Controle de horas por projeto e task, com gráfico de horas usadas × '
+        'estimadas e dados salvos offline no aparelho.',
+    tags: ['Flutter', 'Modular', 'Bloc', 'Isar', 'Firebase'],
     repoUrl: 'https://github.com/JMGatsDev/timer',
     icon: Icons.timer,
     highlight: true,
@@ -125,8 +272,9 @@ const projects = <Project>[
   Project(
     title: 'Delivery (Android)',
     description:
-        'App Android nativo de delivery desenvolvido com Java e Gradle.',
-    tags: ['Java', 'Android'],
+        'App Android nativo em Java com Firebase Auth, Firestore e Storage. '
+        'Em desenvolvimento.',
+    tags: ['Java', 'Android', 'Firebase'],
     repoUrl: 'https://github.com/JMGatsDev/delivery',
     icon: Icons.delivery_dining,
   ),

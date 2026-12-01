@@ -40,7 +40,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'João Marcos Gatis | Desenvolvedor Flutter',
+      title: 'João Marcos Gatis | Desenvolvedor Mobile Flutter',
       debugShowCheckedModeBanner: false,
       theme: _theme(Brightness.light),
       darkTheme: _theme(Brightness.dark),

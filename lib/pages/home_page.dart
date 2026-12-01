@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/portfolio_data.dart';
 import '../widgets/links.dart';
 import '../widgets/project_card.dart';
+import '../widgets/resume_sections.dart';
 import '../widgets/section.dart';
 
 class HomePage extends StatefulWidget {
@@ -16,7 +17,9 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final _aboutKey = GlobalKey();
+  final _experienceKey = GlobalKey();
   final _projectsKey = GlobalKey();
+  final _skillsKey = GlobalKey();
   final _contactKey = GlobalKey();
 
   void _scrollTo(GlobalKey key) {
@@ -31,11 +34,13 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final isWide = MediaQuery.sizeOf(context).width >= 760;
+    final isWide = MediaQuery.sizeOf(context).width >= 900;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final navItems = {
       'Sobre': _aboutKey,
+      'Experiência': _experienceKey,
       'Projetos': _projectsKey,
+      'Habilidades': _skillsKey,
       'Contato': _contactKey,
     };
 
@@ -80,12 +85,24 @@ class _HomePageState extends State<HomePage> {
             const _Hero(),
             Section(key: _aboutKey, title: 'Sobre mim', child: const _About()),
             Section(
+              key: _experienceKey,
+              title: 'Experiência',
+              child: const ExperienceTimeline(),
+            ),
+            Section(
               key: _projectsKey,
               title: 'Projetos',
               subtitle:
-                  'Alguns dos apps que desenvolvi. Clique para ver o código.',
+                  'Projetos pessoais e de estudo, com código aberto no GitHub. '
+                  'Clique em um card para ver o código.',
               child: const _ProjectsGrid(),
             ),
+            Section(
+              key: _skillsKey,
+              title: 'Habilidades',
+              child: const SkillsGrid(),
+            ),
+            Section(title: 'Formação e cursos', child: const EducationList()),
             Section(
               key: _contactKey,
               title: 'Contato',
@@ -156,9 +173,27 @@ class _Hero extends StatelessWidget {
                     color: scheme.primary,
                   ),
                 ),
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.location_on_outlined,
+                      size: 18,
+                      color: scheme.onSurfaceVariant,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      profile.location,
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 20),
                 ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 560),
+                  constraints: const BoxConstraints(maxWidth: 620),
                   child: Text(
                     profile.headline,
                     style: theme.textTheme.titleLarge?.copyWith(
@@ -191,6 +226,8 @@ class _Hero extends StatelessWidget {
                       ),
                   ],
                 ),
+                const SizedBox(height: 40),
+                const HighlightsRow(),
               ],
             ),
           ),
@@ -206,22 +243,12 @@ class _About extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          profile.about,
-          style: theme.textTheme.bodyLarge?.copyWith(height: 1.6, fontSize: 17),
-        ),
-        const SizedBox(height: 24),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final skill in profile.skills) Chip(label: Text(skill)),
-          ],
-        ),
-      ],
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 820),
+      child: Text(
+        profile.about,
+        style: theme.textTheme.bodyLarge?.copyWith(height: 1.7, fontSize: 17),
+      ),
     );
   }
 }
