@@ -263,18 +263,18 @@ const projects = <Project>[
   Project(
     title: 'Vakinha Burger',
     description:
-        'App de delivery de hambúrgueres feito na Dart Week, com arquitetura MVC, '
-        'Bloc, autenticação com refresh token e consumo de API com Dio.',
-    tags: ['Flutter', 'Bloc', 'Dio', 'Auth'],
+        'App de delivery de hambúrgueres feito na Dart Week: login, cardápio da API, '
+        'detalhe com quantidade e sacola com total. MVC com Cubit, Provider e Dio.',
+    tags: ['Flutter', 'Cubit', 'Provider', 'Dio'],
     repoUrl: 'https://github.com/JMGatsDev/vakinha_app',
     icon: Icons.lunch_dining,
   ),
   Project(
     title: 'Delivery (Android)',
     description:
-        'App Android nativo em Java com Firebase Auth, Firestore e Storage. '
-        'Em desenvolvimento.',
-    tags: ['Java', 'Android', 'Firebase'],
+        'App Android nativo em Java, em desenvolvimento. Já tem o cadastro de '
+        'usuário com Firebase Auth; login, cardápio e pedidos são os próximos passos.',
+    tags: ['Java', 'Android', 'Firebase Auth'],
     repoUrl: 'https://github.com/JMGatsDev/delivery',
     icon: Icons.delivery_dining,
   ),
