@@ -1,4 +1,4 @@
-# Portfólio JMGatsDev
+# Portfólio João Marcos Gatis
 
 Meu portfólio pessoal, feito com **Flutter Web** e publicado no GitHub Pages:
 **https://jmgatsdev.github.io**
