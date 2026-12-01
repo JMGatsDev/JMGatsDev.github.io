@@ -53,7 +53,7 @@ class Project {
   final bool highlight;
 }
 
-// TODO(JMGatsDev): preencher LinkedIn e currículo.
+// TODO(JMGatsDev): preencher link do currículo.
 const profile = Profile(
   name: 'João Marcos Gatis',
   role: 'Desenvolvedor Flutter',
@@ -77,7 +77,7 @@ const profile = Profile(
     'Git',
   ],
   githubUrl: 'https://github.com/JMGatsDev',
-  linkedinUrl: null,
+  linkedinUrl: 'https://www.linkedin.com/in/joaomarcosgatis/',
   email: 'joaodev2001@gmail.com',
   resumeUrl: null,
 );
