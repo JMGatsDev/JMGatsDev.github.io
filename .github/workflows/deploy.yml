@@ -24,6 +24,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Mesma versão do computador do dono; atualizar junto com o Flutter local.
+          flutter-version: 3.47.6
           cache: true
 
       - run: flutter pub get
