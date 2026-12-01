@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+
+  <!-- SEO: o Flutter Web desenha em canvas, então o Google lê principalmente estas tags. -->
+  <title>João Marcos Gatis | Desenvolvedor Flutter</title>
+  <meta name="description" content="Portfólio de João Marcos Gatis (JMGatsDev), desenvolvedor Flutter e mobile. Apps como Catálogo de Filmes, DW Barbershop, Vakinha Burger e Timer.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="João Marcos Gatis | Desenvolvedor Flutter">
+  <meta property="og:description" content="Apps Flutter e mobile: Catálogo de Filmes, DW Barbershop, Vakinha Burger, Timer e mais.">
+  <meta property="og:url" content="https://jmgatsdev.github.io/">
+  <meta name="theme-color" content="#0F172A">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="JMGatsDev">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #0F172A; }
+    #loading {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #E2E8F0; transition: opacity .4s ease;
+    }
+    #loading .spinner {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 3px solid #1E293B; border-top-color: #38BDF8;
+      animation: spin 0.9s linear infinite;
+    }
+    #loading p { margin: 0; font-size: 15px; letter-spacing: .3px; color: #94A3B8; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>Carregando portfólio…</p>
+  </div>
+
+  <!-- Conteúdo para buscadores e leitores sem JavaScript. -->
+  <noscript>
+    <h1>João Marcos Gatis, desenvolvedor Flutter</h1>
+    <p>Projetos: Catálogo de Filmes, DW Barbershop, Vakinha Burger, Timer, Delivery.</p>
+    <p><a href="https://github.com/JMGatsDev">github.com/JMGatsDev</a></p>
+  </noscript>
+
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading');
+      if (!el) return;
+      el.style.opacity = '0';
+      setTimeout(function () { el.remove(); }, 400);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
