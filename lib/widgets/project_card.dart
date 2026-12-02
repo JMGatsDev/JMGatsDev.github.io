@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/portfolio_data.dart';
 import 'links.dart';
+import 'project_bits.dart';
 
 class ProjectCard extends StatefulWidget {
   const ProjectCard({super.key, required this.project});
@@ -102,31 +103,9 @@ class _ProjectCardState extends State<ProjectCard> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: [
-                      for (final tag in p.tags)
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: scheme.secondaryContainer,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text(
-                            tag,
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: scheme.onSecondaryContainer,
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
+                  TagChips(tags: p.tags),
                   const SizedBox(height: 20),
-                  Row(
+                  Wrap(
                     children: [
                       TextButton.icon(
                         onPressed: () => openLink(p.repoUrl),

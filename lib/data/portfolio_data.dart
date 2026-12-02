@@ -85,6 +85,13 @@ class Project {
     required this.icon,
     this.demoUrl,
     this.highlight = false,
+    this.screens = const [],
+    this.slug,
+    this.category,
+    this.status,
+    this.about,
+    this.points = const [],
+    this.cover = const [],
   });
 
   final String title;
@@ -100,6 +107,38 @@ class Project {
 
   /// Projetos em destaque aparecem primeiro e com a borda colorida.
   final bool highlight;
+
+  /// Prints do app, na ordem em que aparecem na página do projeto.
+  /// Projeto com prints (e `slug`) ganha card grande e página própria.
+  final List<ProjectScreen> screens;
+
+  /// Endereço da página do projeto: `/#/projeto/<slug>`.
+  final String? slug;
+
+  /// Linha pequena acima do título no card grande (ex.: "PROJETO PESSOAL · ...").
+  final String? category;
+
+  /// Selo de situação no card grande (ex.: "ATUALIZADO EM 2026").
+  final String? status;
+
+  /// Texto mais longo do card grande e da página. Sem ele, usa `description`.
+  final String? about;
+
+  /// Destaques técnicos, em tópicos.
+  final List<String> points;
+
+  /// Índices de `screens` mostrados como celulares no card grande (até 3).
+  final List<int> cover;
+
+  bool get hasPage => slug != null && screens.isNotEmpty;
+}
+
+class ProjectScreen {
+  const ProjectScreen(this.image, this.caption);
+
+  /// Caminho do asset (declarado no pubspec.yaml).
+  final String image;
+  final String caption;
 }
 
 // TODO(JMGatsDev): preencher link do currículo (resumeUrl).
@@ -250,6 +289,62 @@ const projects = <Project>[
     repoUrl: 'https://github.com/JMGatsDev/dw_barbershop',
     icon: Icons.content_cut,
     highlight: true,
+    slug: 'barbershop',
+    category: 'PROJETO PESSOAL · GESTÃO DE BARBEARIAS',
+    status: 'ATUALIZADO EM 2026',
+    about:
+        'App para o dono da barbearia organizar a equipe e a agenda: ele '
+        'cadastra a barbearia e os colaboradores, cada barbeiro tem a própria '
+        'agenda e os clientes são agendados nos horários livres. Começou na '
+        'Dart Week e foi atualizado para o Flutter 3.47 e o Riverpod 3, '
+        'ganhando busca, edição, exclusão e um visual novo.',
+    points: [
+      'MVVM com Riverpod 3 e geração de código: cada tela tem screen, view '
+          'model e state',
+      'Erros tratados com um Either próprio e token de acesso injetado nas '
+          'requisições por um interceptor do Dio',
+      'Dois perfis de acesso (administrador e colaborador), agenda em '
+          'calendário com Syncfusion e API local que sobe junto com o app',
+    ],
+    cover: [2, 4, 5],
+    screens: [
+      ProjectScreen(
+        'assets/projetos/barbershop/1_login.jpg',
+        'Login com e-mail e senha, para administrador ou colaborador.',
+      ),
+      ProjectScreen(
+        'assets/projetos/barbershop/2_criar_conta.jpg',
+        'Cadastro do administrador. Em seguida ele cadastra a barbearia, '
+            'com os dias e horários de funcionamento.',
+      ),
+      ProjectScreen(
+        'assets/projetos/barbershop/3_home_adm.jpg',
+        'Home do administrador: equipe com busca, edição e exclusão, e '
+            'atalhos para agendar um cliente ou ver a agenda de cada um.',
+      ),
+      ProjectScreen(
+        'assets/projetos/barbershop/4_editar_colaborador.jpg',
+        'Edição do colaborador: dados, dias e horários de atendimento.',
+      ),
+      ProjectScreen(
+        'assets/projetos/barbershop/5_agendar_cliente.jpg',
+        'Agendamento: nome do cliente, data no calendário e um horário '
+            'livre do colaborador.',
+      ),
+      ProjectScreen(
+        'assets/projetos/barbershop/6_agenda.jpg',
+        'Agenda do colaborador em visualização de calendário.',
+      ),
+      ProjectScreen(
+        'assets/projetos/barbershop/7_detalhe_agendamento.jpg',
+        'Ao tocar num horário da agenda, aparecem o cliente, a data e a hora.',
+      ),
+      ProjectScreen(
+        'assets/projetos/barbershop/8_home_colaborador.jpg',
+        'Home do colaborador: quantos clientes ele tem hoje e atalhos para '
+            'agendar e ver a própria agenda.',
+      ),
+    ],
   ),
   Project(
     title: 'Job Timer',

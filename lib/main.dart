@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'data/portfolio_data.dart';
 import 'pages/home_page.dart';
+import 'pages/project_page.dart';
 
 void main() => runApp(const PortfolioApp());
 
@@ -45,11 +47,31 @@ class _PortfolioAppState extends State<PortfolioApp> {
       theme: _theme(Brightness.light),
       darkTheme: _theme(Brightness.dark),
       themeMode: _mode,
-      home: Builder(
-        builder: (context) => HomePage(
-          onToggleTheme: () => _toggleTheme(Theme.of(context).brightness),
-        ),
-      ),
+      // Rotas com hash (/#/projeto/x): funcionam no GitHub Pages sem 404.
+      onGenerateRoute: (settings) {
+        final slug = settings.name?.startsWith('/projeto/') == true
+            ? settings.name!.substring('/projeto/'.length)
+            : null;
+        final project = projects
+            .where((p) => p.hasPage && p.slug == slug)
+            .firstOrNull;
+        if (project != null) {
+          return MaterialPageRoute(
+            settings: settings,
+            builder: (_) => ProjectPage(project: project),
+          );
+        }
+        // Só "/" é a home. Devolver null para o resto faz o Flutter descartar
+        // rotas intermediárias do link direto (ex.: "/projeto") e endereços
+        // desconhecidos, em vez de empilhar várias homes.
+        if (settings.name != '/') return null;
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (context) => HomePage(
+            onToggleTheme: () => _toggleTheme(Theme.of(context).brightness),
+          ),
+        );
+      },
     );
   }
 }

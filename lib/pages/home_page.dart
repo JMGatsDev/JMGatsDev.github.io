@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/portfolio_data.dart';
+import '../widgets/featured_project_card.dart';
 import '../widgets/links.dart';
 import '../widgets/project_card.dart';
 import '../widgets/resume_sections.dart';
@@ -268,17 +269,25 @@ class _ProjectsGrid extends StatelessWidget {
         const gap = 20.0;
         final cardWidth =
             (constraints.maxWidth - gap * (columns - 1)) / columns;
-        final sorted = [...projects]
+        final sorted = [...projects.where((p) => !p.hasPage)]
           ..sort((a, b) => (b.highlight ? 1 : 0) - (a.highlight ? 1 : 0));
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
+        return Column(
           children: [
-            for (final p in sorted)
-              SizedBox(
-                width: cardWidth,
-                child: ProjectCard(project: p),
-              ),
+            for (final p in projects.where((p) => p.hasPage)) ...[
+              FeaturedProjectCard(project: p),
+              const SizedBox(height: gap),
+            ],
+            Wrap(
+              spacing: gap,
+              runSpacing: gap,
+              children: [
+                for (final p in sorted)
+                  SizedBox(
+                    width: cardWidth,
+                    child: ProjectCard(project: p),
+                  ),
+              ],
+            ),
           ],
         );
       },
