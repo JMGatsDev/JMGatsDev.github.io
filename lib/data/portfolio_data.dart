@@ -243,8 +243,9 @@ const projects = <Project>[
   Project(
     title: 'DW Barbershop',
     description:
-        'Gestão de barbearia: cadastro da equipe, agenda de cada barbeiro e '
-        'agendamento de clientes, com perfis de administrador e colaborador.',
+        'Gestão de barbearia: cadastro, busca e edição da equipe, agenda de '
+        'cada barbeiro e agendamento de clientes, com perfis de administrador '
+        'e colaborador.',
     tags: ['Flutter', 'Riverpod', 'MVVM', 'Dio'],
     repoUrl: 'https://github.com/JMGatsDev/dw_barbershop',
     icon: Icons.content_cut,
