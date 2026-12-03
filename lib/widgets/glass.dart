@@ -41,14 +41,14 @@ class Glass extends StatelessWidget {
                       Colors.white.withValues(alpha: 0.04),
                     ]
                   : [
-                      Colors.white.withValues(alpha: 0.80),
-                      Colors.white.withValues(alpha: 0.50),
+                      Colors.white.withValues(alpha: 0.42),
+                      Colors.white.withValues(alpha: 0.14),
                     ],
             ),
             border: Border.all(
               color:
                   borderColor ??
-                  Colors.white.withValues(alpha: dark ? 0.18 : 0.9),
+                  Colors.white.withValues(alpha: dark ? 0.18 : 0.75),
               width: 1.2,
             ),
           ),
@@ -70,10 +70,15 @@ class GlassBackground extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final dark = scheme.brightness == Brightness.dark;
-    final a = dark ? 0.45 : 0.35;
+    // No claro as manchas são mais fortes e o fundo levemente tingido de azul:
+    // sem cor atrás, o vidro claro some no branco.
+    final a = dark ? 0.45 : 0.6;
+    final base = dark
+        ? scheme.surface
+        : Color.lerp(scheme.surface, scheme.primary, 0.22)!;
     return Stack(
       children: [
-        Positioned.fill(child: ColoredBox(color: scheme.surface)),
+        Positioned.fill(child: ColoredBox(color: base)),
         Positioned(
           top: -180,
           left: -160,
