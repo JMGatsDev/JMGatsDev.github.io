@@ -84,7 +84,11 @@ class _HomePageState extends State<HomePage> {
         child: Column(
           children: [
             const _Hero(),
-            Section(key: _aboutKey, title: 'Sobre mim', child: const _About()),
+            Section(
+              key: _aboutKey,
+              title: 'Sobre mim',
+              child: const Reveal(child: _About()),
+            ),
             Section(
               key: _experienceKey,
               title: 'Experiência',
@@ -107,7 +111,7 @@ class _HomePageState extends State<HomePage> {
             Section(
               key: _contactKey,
               title: 'Contato',
-              child: const _Contact(),
+              child: const Reveal(child: _Contact()),
             ),
             const _Footer(),
           ],
@@ -274,17 +278,20 @@ class _ProjectsGrid extends StatelessWidget {
         return Column(
           children: [
             for (final p in projects.where((p) => p.hasPage)) ...[
-              FeaturedProjectCard(project: p),
+              Reveal(child: FeaturedProjectCard(project: p)),
               const SizedBox(height: gap),
             ],
             Wrap(
               spacing: gap,
               runSpacing: gap,
               children: [
-                for (final p in sorted)
-                  SizedBox(
-                    width: cardWidth,
-                    child: ProjectCard(project: p),
+                for (final (i, p) in sorted.indexed)
+                  Reveal(
+                    delay: Reveal.stagger(i % columns),
+                    child: SizedBox(
+                      width: cardWidth,
+                      child: ProjectCard(project: p),
+                    ),
                   ),
               ],
             ),
