@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/portfolio_data.dart';
+import 'glass.dart';
 import 'links.dart';
 import 'project_bits.dart';
 
@@ -25,16 +26,8 @@ class FeaturedProjectCard extends StatelessWidget {
           padding: EdgeInsets.all(wide ? 36 : 24),
           child: _Info(project: project),
         );
-        return Container(
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            color: scheme.surfaceContainerHigh,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: scheme.primary.withValues(alpha: 0.45),
-              width: 1.5,
-            ),
-          ),
+        return Glass(
+          borderColor: scheme.primary.withValues(alpha: 0.55),
           child: wide
               ? IntrinsicHeight(
                   child: Row(

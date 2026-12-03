@@ -23,15 +23,18 @@ class _PortfolioAppState extends State<PortfolioApp> {
   }
 
   ThemeData _theme(Brightness brightness) {
-    final scheme =
-        ColorScheme.fromSeed(
-          seedColor: const Color(0xFF0EA5E9),
-          brightness: brightness,
-        ).copyWith(
-          surface: brightness == Brightness.dark
-              ? const Color(0xFF0F172A)
-              : const Color(0xFFF8FAFC),
-        );
+    final base = ColorScheme.fromSeed(
+      seedColor: const Color(0xFF0EA5E9),
+      brightness: brightness,
+    );
+    // Texto secundário e bordas mais fortes: o vidro translúcido come contraste.
+    final scheme = base.copyWith(
+      onSurfaceVariant: Color.lerp(base.onSurfaceVariant, base.onSurface, 0.45),
+      outlineVariant: Color.lerp(base.outlineVariant, base.onSurface, 0.2),
+      surface: brightness == Brightness.dark
+          ? const Color(0xFF0F172A)
+          : const Color(0xFFF8FAFC),
+    );
     return ThemeData(
       colorScheme: scheme,
       useMaterial3: true,

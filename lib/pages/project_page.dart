@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/portfolio_data.dart';
+import '../widgets/glass.dart';
 import '../widgets/links.dart';
 import '../widgets/project_bits.dart';
 import '../widgets/section.dart';
@@ -16,9 +17,11 @@ class ProjectPage extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     return Scaffold(
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
-        backgroundColor: scheme.surface.withValues(alpha: 0.9),
+        backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
+        flexibleSpace: const GlassBar(),
         // Aberta direto pelo link não há página anterior: o botão leva à home.
         leading: IconButton(
           tooltip: 'Voltar',
@@ -32,67 +35,73 @@ class ProjectPage extends StatelessWidget {
           style: const TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
-      body: SingleChildScrollView(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: Section.maxWidth),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(24, 40, 24, 64),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ProjectLabels(project: project),
-                  const SizedBox(height: 14),
-                  Text(
-                    project.title,
-                    style: theme.textTheme.displaySmall?.copyWith(
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 760),
-                    child: Text(
-                      project.about ?? project.description,
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                        height: 1.7,
-                        fontSize: 17,
+      body: GlassBackground(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: Section.maxWidth),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 40, 24, 64),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ProjectLabels(project: project),
+                    const SizedBox(height: 14),
+                    Text(
+                      project.title,
+                      style: theme.textTheme.displaySmall?.copyWith(
+                        fontWeight: FontWeight.w900,
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 20),
-                  TagChips(tags: project.tags),
-                  const SizedBox(height: 24),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      FilledButton.icon(
-                        onPressed: () => openLink(project.repoUrl),
-                        icon: const Icon(Icons.code, size: 18),
-                        label: const Text('Ver o código'),
-                      ),
-                      if (project.demoUrl != null)
-                        OutlinedButton.icon(
-                          onPressed: () => openLink(project.demoUrl!),
-                          icon: const Icon(Icons.play_circle_outline, size: 18),
-                          label: const Text('Ver demo'),
-                        ),
-                    ],
-                  ),
-                  if (project.points.isNotEmpty) ...[
-                    const SizedBox(height: 48),
-                    _Heading('Destaques técnicos'),
+                    const SizedBox(height: 16),
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 760),
-                      child: ProjectPoints(points: project.points),
+                      child: Text(
+                        project.about ?? project.description,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                          height: 1.7,
+                          fontSize: 17,
+                        ),
+                      ),
                     ),
+                    const SizedBox(height: 20),
+                    TagChips(tags: project.tags),
+                    const SizedBox(height: 24),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        FilledButton.icon(
+                          onPressed: () => openLink(project.repoUrl),
+                          icon: const Icon(Icons.code, size: 18),
+                          label: const Text('Ver o código'),
+                        ),
+                        if (project.demoUrl != null)
+                          OutlinedButton.icon(
+                            onPressed: () => openLink(project.demoUrl!),
+                            icon: const Icon(
+                              Icons.play_circle_outline,
+                              size: 18,
+                            ),
+                            label: const Text('Ver demo'),
+                          ),
+                      ],
+                    ),
+                    if (project.points.isNotEmpty) ...[
+                      const SizedBox(height: 48),
+                      _Heading('Destaques técnicos'),
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 760),
+                        child: ProjectPoints(points: project.points),
+                      ),
+                    ],
+                    const SizedBox(height: 48),
+                    _Heading('Telas'),
+                    _ScreensGrid(screens: project.screens),
                   ],
-                  const SizedBox(height: 48),
-                  _Heading('Telas'),
-                  _ScreensGrid(screens: project.screens),
-                ],
+                ),
               ),
             ),
           ),

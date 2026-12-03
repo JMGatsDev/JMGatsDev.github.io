@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/portfolio_data.dart';
 import '../widgets/featured_project_card.dart';
+import '../widgets/glass.dart';
 import '../widgets/links.dart';
 import '../widgets/project_card.dart';
 import '../widgets/resume_sections.dart';
@@ -46,10 +47,11 @@ class _HomePageState extends State<HomePage> {
     };
 
     return Scaffold(
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.surface
-            .withValues(alpha: 0.9),
+        backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
+        flexibleSpace: const GlassBar(),
         titleSpacing: 24,
         title: Text(
           profile.name,
@@ -80,41 +82,48 @@ class _HomePageState extends State<HomePage> {
           const SizedBox(width: 12),
         ],
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            const _Hero(),
-            Section(
-              key: _aboutKey,
-              title: 'Sobre mim',
-              child: const Reveal(child: _About()),
-            ),
-            Section(
-              key: _experienceKey,
-              title: 'Experiência',
-              child: const ExperienceTimeline(),
-            ),
-            Section(
-              key: _projectsKey,
-              title: 'Projetos',
-              subtitle:
-                  'Projetos pessoais e de estudo, com código aberto no GitHub. '
-                  'Clique em um card para ver o código.',
-              child: const _ProjectsGrid(),
-            ),
-            Section(
-              key: _skillsKey,
-              title: 'Habilidades',
-              child: const SkillsGrid(),
-            ),
-            Section(title: 'Formação e cursos', child: const EducationList()),
-            Section(
-              key: _contactKey,
-              title: 'Contato',
-              child: const Reveal(child: _Contact()),
-            ),
-            const _Footer(),
-          ],
+      body: GlassBackground(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
+          child: Column(
+            children: [
+              const _Hero(),
+              Section(
+                key: _aboutKey,
+                title: 'Sobre mim',
+                child: const Reveal(
+                  child: Glass(padding: EdgeInsets.all(28), child: _About()),
+                ),
+              ),
+              Section(
+                key: _experienceKey,
+                title: 'Experiência',
+                child: const ExperienceTimeline(),
+              ),
+              Section(
+                key: _projectsKey,
+                title: 'Projetos',
+                subtitle:
+                    'Projetos pessoais e de estudo, com código aberto no GitHub. '
+                    'Clique em um card para ver o código.',
+                child: const _ProjectsGrid(),
+              ),
+              Section(
+                key: _skillsKey,
+                title: 'Habilidades',
+                child: const SkillsGrid(),
+              ),
+              Section(title: 'Formação e cursos', child: const EducationList()),
+              Section(
+                key: _contactKey,
+                title: 'Contato',
+                child: const Reveal(
+                  child: Glass(padding: EdgeInsets.all(28), child: _Contact()),
+                ),
+              ),
+              const _Footer(),
+            ],
+          ),
         ),
       ),
     );
@@ -136,13 +145,6 @@ class _Hero extends StatelessWidget {
       padding: EdgeInsets.symmetric(
         horizontal: 24,
         vertical: width >= 760 ? 120 : 72,
-      ),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [scheme.primary.withValues(alpha: 0.18), scheme.surface],
-        ),
       ),
       child: Center(
         child: ConstrainedBox(

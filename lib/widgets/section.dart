@@ -126,19 +126,24 @@ class _RevealState extends State<Reveal> with SingleTickerProviderStateMixin {
       _started = true;
       _controller.value = 1;
     }
-    _position?.removeListener(_check);
+    _position?.removeListener(_onScroll);
     _position = Scrollable.maybeOf(context)?.position;
-    _position?.addListener(_check);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _check());
+    _position?.addListener(_onScroll);
+    _onScroll();
   }
 
   @override
   void dispose() {
-    _position?.removeListener(_check);
+    _position?.removeListener(_onScroll);
     _curve.dispose();
     _controller.dispose();
     super.dispose();
   }
+
+  // Mede depois do quadro: num salto grande de rolagem a posição na tela só
+  // fica certa após o layout, e não haveria outro evento para conferir.
+  void _onScroll() =>
+      WidgetsBinding.instance.addPostFrameCallback((_) => _check());
 
   void _check() {
     if (_started || !mounted) return;
@@ -147,7 +152,7 @@ class _RevealState extends State<Reveal> with SingleTickerProviderStateMixin {
     final top = box.localToGlobal(Offset.zero).dy;
     if (top < MediaQuery.sizeOf(context).height * 0.9) {
       _started = true;
-      _position?.removeListener(_check);
+      _position?.removeListener(_onScroll);
       Future.delayed(widget.delay, () {
         if (mounted) _controller.forward();
       });
