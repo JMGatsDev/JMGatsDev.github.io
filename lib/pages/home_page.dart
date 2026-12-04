@@ -275,11 +275,22 @@ class _ProjectsGrid extends StatelessWidget {
         const gap = 20.0;
         final cardWidth =
             (constraints.maxWidth - gap * (columns - 1)) / columns;
+        // Projetos no ar (com demoUrl) primeiro, depois destaques, depois a
+        // ordem do arquivo de dados.
+        int rank(Project p) =>
+            (p.demoUrl != null ? 0 : 2) + (p.highlight ? 0 : 1);
+        int byRank(Project a, Project b) {
+          final r = rank(a) - rank(b);
+          return r != 0 ? r : projects.indexOf(a) - projects.indexOf(b);
+        }
+
+        final featured = [...projects.where((p) => p.screens.isNotEmpty)]
+          ..sort(byRank);
         final sorted = [...projects.where((p) => p.screens.isEmpty)]
-          ..sort((a, b) => (b.highlight ? 1 : 0) - (a.highlight ? 1 : 0));
+          ..sort(byRank);
         return Column(
           children: [
-            for (final p in projects.where((p) => p.screens.isNotEmpty)) ...[
+            for (final p in featured) ...[
               Reveal(child: FeaturedProjectCard(project: p)),
               const SizedBox(height: gap),
             ],
