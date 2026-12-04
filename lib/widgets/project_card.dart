@@ -22,6 +22,7 @@ class _ProjectCardState extends State<ProjectCard> {
     final p = widget.project;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final link = p.repoUrl ?? p.demoUrl;
 
     return MouseRegion(
       onEnter: (_) => setState(() => _hover = true),
@@ -38,7 +39,7 @@ class _ProjectCardState extends State<ProjectCard> {
             type: MaterialType.transparency,
             child: InkWell(
               borderRadius: BorderRadius.circular(16),
-              onTap: () => openLink(p.repoUrl),
+              onTap: link == null ? null : () => openLink(link),
               child: Padding(
                 padding: const EdgeInsets.all(24),
                 child: Column(
@@ -95,19 +96,17 @@ class _ProjectCardState extends State<ProjectCard> {
                     const SizedBox(height: 20),
                     Wrap(
                       children: [
-                        TextButton.icon(
-                          onPressed: () => openLink(p.repoUrl),
-                          icon: const Icon(Icons.code, size: 18),
-                          label: const Text('Código'),
-                        ),
+                        if (p.repoUrl != null)
+                          TextButton.icon(
+                            onPressed: () => openLink(p.repoUrl!),
+                            icon: const Icon(Icons.code, size: 18),
+                            label: const Text('Código'),
+                          ),
                         if (p.demoUrl != null)
                           TextButton.icon(
                             onPressed: () => openLink(p.demoUrl!),
-                            icon: const Icon(
-                              Icons.play_circle_outline,
-                              size: 18,
-                            ),
-                            label: const Text('Ver demo'),
+                            icon: const Icon(Icons.open_in_new, size: 18),
+                            label: const Text('Ver projeto'),
                           ),
                       ],
                     ),

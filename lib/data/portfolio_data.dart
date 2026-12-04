@@ -81,7 +81,7 @@ class Project {
     required this.title,
     required this.description,
     required this.tags,
-    required this.repoUrl,
+    this.repoUrl,
     required this.icon,
     this.demoUrl,
     this.highlight = false,
@@ -97,7 +97,9 @@ class Project {
   final String title;
   final String description;
   final List<String> tags;
-  final String repoUrl;
+
+  /// Sem ele, o botão "Código" some (ex.: repositório de terceiros).
+  final String? repoUrl;
 
   /// Ícone do Material que representa o projeto no card.
   final IconData icon;
@@ -109,7 +111,7 @@ class Project {
   final bool highlight;
 
   /// Prints do app, na ordem em que aparecem na página do projeto.
-  /// Projeto com prints (e `slug`) ganha card grande e página própria.
+  /// Projeto com prints ganha card grande; com `slug`, também página própria.
   final List<ProjectScreen> screens;
 
   /// Endereço da página do projeto: `/#/projeto/<slug>`.
@@ -131,6 +133,10 @@ class Project {
   final List<int> cover;
 
   bool get hasPage => slug != null && screens.isNotEmpty;
+
+  /// Card grande sem página própria é um site: prints em janela de
+  /// navegador e o botão leva direto ao `demoUrl`.
+  bool get isSite => screens.isNotEmpty && slug == null;
 }
 
 class ProjectScreen {
@@ -355,6 +361,45 @@ const projects = <Project>[
     repoUrl: 'https://github.com/JMGatsDev/timer',
     icon: Icons.timer,
     highlight: true,
+  ),
+  Project(
+    title: 'Nordeste Jiu-Jitsu',
+    description:
+        'Site da equipe do Sensei Marcos Alemão, onde sou colaborador: '
+        'contato, horários e galeria de eventos, com deploy automático.',
+    tags: ['Astro', 'TypeScript', 'GitHub Actions', 'GitHub Pages'],
+    icon: Icons.sports_martial_arts,
+    demoUrl: 'https://senseimarcosalemaonordestejiujitsu.github.io/',
+    category: 'COLABORAÇÃO · SITE DE EQUIPE DE JIU-JITSU',
+    status: 'NO AR',
+    about:
+        'Site da equipe MMA Nordeste Jiu-Jitsu, do Sensei Marcos Alemão, em '
+        'Salvador, onde atuo como colaborador. Reúne apresentação, treinos, '
+        'contato e uma galeria com as fotos dos eventos da equipe.',
+    points: [
+      'Feito em Astro, com deploy no GitHub Pages por GitHub Actions a cada '
+          'push na main',
+      'Cada evento é uma pasta de fotos: o nome (AAAA-MM-...) define a data '
+          'e a ordem, sem precisar mexer no código',
+      'WhatsApp, Instagram, endereço e horários ficam num JSON que dá para '
+          'editar pelo próprio GitHub, e um script reduz as fotos antes do envio',
+    ],
+    cover: [0, 1, 2],
+    screens: [
+      ProjectScreen(
+        'assets/projetos/sensei/1_inicio.jpg',
+        'Início: apresentação da equipe e atalhos para a aula experimental '
+            'e os horários.',
+      ),
+      ProjectScreen(
+        'assets/projetos/sensei/2_eventos.jpg',
+        'Galeria de eventos, montada a partir das pastas de fotos.',
+      ),
+      ProjectScreen(
+        'assets/projetos/sensei/3_evento.jpg',
+        'Página do evento, com todas as fotos para ampliar.',
+      ),
+    ],
   ),
   Project(
     title: 'Vakinha Burger',

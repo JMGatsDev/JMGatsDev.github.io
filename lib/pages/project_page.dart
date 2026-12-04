@@ -73,11 +73,12 @@ class ProjectPage extends StatelessWidget {
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        FilledButton.icon(
-                          onPressed: () => openLink(project.repoUrl),
-                          icon: const Icon(Icons.code, size: 18),
-                          label: const Text('Ver o código'),
-                        ),
+                        if (project.repoUrl != null)
+                          FilledButton.icon(
+                            onPressed: () => openLink(project.repoUrl!),
+                            icon: const Icon(Icons.code, size: 18),
+                            label: const Text('Ver o código'),
+                          ),
                         if (project.demoUrl != null)
                           OutlinedButton.icon(
                             onPressed: () => openLink(project.demoUrl!),
@@ -85,7 +86,7 @@ class ProjectPage extends StatelessWidget {
                               Icons.play_circle_outline,
                               size: 18,
                             ),
-                            label: const Text('Ver demo'),
+                            label: const Text('Ver projeto'),
                           ),
                       ],
                     ),

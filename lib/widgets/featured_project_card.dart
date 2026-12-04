@@ -18,10 +18,12 @@ class FeaturedProjectCard extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= 820;
-        final phones = _Phones(
-          project: project,
-          width: wide ? constraints.maxWidth / 2 : constraints.maxWidth,
-        );
+        final phones = project.isSite
+            ? _Browsers(project: project)
+            : _Phones(
+                project: project,
+                width: wide ? constraints.maxWidth / 2 : constraints.maxWidth,
+              );
         final info = Padding(
           padding: EdgeInsets.all(wide ? 36 : 24),
           child: _Info(project: project),
@@ -87,6 +89,44 @@ class _Phones extends StatelessWidget {
   }
 }
 
+/// Print principal numa janela grande e os outros dois em janelas menores.
+class _Browsers extends StatelessWidget {
+  const _Browsers({required this.project});
+
+  final Project project;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final shots = [for (final i in project.cover.take(3)) project.screens[i]];
+    return Container(
+      color: scheme.primary.withValues(alpha: 0.08),
+      padding: const EdgeInsets.all(32),
+      alignment: Alignment.center,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            BrowserFrame(screen: shots.first),
+            if (shots.length > 1) ...[
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  for (var i = 1; i < shots.length; i++) ...[
+                    if (i > 1) const SizedBox(width: 12),
+                    Expanded(child: BrowserFrame(screen: shots[i])),
+                  ],
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _Info extends StatelessWidget {
   const _Info({required this.project});
 
@@ -127,16 +167,24 @@ class _Info extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
-            FilledButton.icon(
-              onPressed: () => openProjectPage(context, project),
-              icon: const Icon(Icons.arrow_forward, size: 18),
-              label: const Text('Ver o projeto'),
-            ),
-            TextButton.icon(
-              onPressed: () => openLink(project.repoUrl),
-              icon: const Icon(Icons.code, size: 18),
-              label: const Text('Código'),
-            ),
+            if (project.isSite && project.demoUrl != null)
+              FilledButton.icon(
+                onPressed: () => openLink(project.demoUrl!),
+                icon: const Icon(Icons.open_in_new, size: 18),
+                label: const Text('Ver projeto'),
+              )
+            else if (project.hasPage)
+              FilledButton.icon(
+                onPressed: () => openProjectPage(context, project),
+                icon: const Icon(Icons.arrow_forward, size: 18),
+                label: const Text('Ver o projeto'),
+              ),
+            if (project.repoUrl != null)
+              TextButton.icon(
+                onPressed: () => openLink(project.repoUrl!),
+                icon: const Icon(Icons.code, size: 18),
+                label: const Text('Código'),
+              ),
           ],
         ),
       ],

@@ -275,11 +275,11 @@ class _ProjectsGrid extends StatelessWidget {
         const gap = 20.0;
         final cardWidth =
             (constraints.maxWidth - gap * (columns - 1)) / columns;
-        final sorted = [...projects.where((p) => !p.hasPage)]
+        final sorted = [...projects.where((p) => p.screens.isEmpty)]
           ..sort((a, b) => (b.highlight ? 1 : 0) - (a.highlight ? 1 : 0));
         return Column(
           children: [
-            for (final p in projects.where((p) => p.hasPage)) ...[
+            for (final p in projects.where((p) => p.screens.isNotEmpty)) ...[
               Reveal(child: FeaturedProjectCard(project: p)),
               const SizedBox(height: gap),
             ],
