@@ -24,7 +24,7 @@ class ProjectPage extends StatelessWidget {
         flexibleSpace: const GlassBar(),
         // Aberta direto pelo link não há página anterior: o botão leva à home.
         leading: IconButton(
-          tooltip: 'Voltar',
+          tooltip: tr('Voltar', 'Back'),
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).canPop()
               ? Navigator.of(context).pop()
@@ -77,7 +77,7 @@ class ProjectPage extends StatelessWidget {
                           FilledButton.icon(
                             onPressed: () => openLink(project.repoUrl!),
                             icon: const Icon(Icons.code, size: 18),
-                            label: const Text('Ver o código'),
+                            label: Text(tr('Ver o código', 'View code')),
                           ),
                         if (project.demoUrl != null)
                           OutlinedButton.icon(
@@ -86,20 +86,22 @@ class ProjectPage extends StatelessWidget {
                               Icons.play_circle_outline,
                               size: 18,
                             ),
-                            label: const Text('Ver projeto'),
+                            label: Text(tr('Ver projeto', 'View project')),
                           ),
                       ],
                     ),
                     if (project.points.isNotEmpty) ...[
                       const SizedBox(height: 48),
-                      _Heading('Destaques técnicos'),
+                      _Heading(
+                        tr('Destaques técnicos', 'Technical highlights'),
+                      ),
                       ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 760),
                         child: ProjectPoints(points: project.points),
                       ),
                     ],
                     const SizedBox(height: 48),
-                    _Heading('Telas'),
+                    _Heading(tr('Telas', 'Screens')),
                     _ScreensGrid(screens: project.screens),
                   ],
                 ),

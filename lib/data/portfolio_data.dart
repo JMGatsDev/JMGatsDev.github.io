@@ -147,8 +147,24 @@ class ProjectScreen {
   final String caption;
 }
 
+/// Idioma do site: `false` = português, `true` = inglês. Muda pelo botão PT/EN.
+final english = ValueNotifier(false);
+
+/// Texto fixo da interface nos dois idiomas.
+String tr(String pt, String en) => english.value ? en : pt;
+
+Profile get profile => english.value ? _profileEn : _profilePt;
+List<Experience> get experiences =>
+    english.value ? _experiencesEn : _experiencesPt;
+List<SkillGroup> get skillGroups =>
+    english.value ? _skillGroupsEn : _skillGroupsPt;
+List<Education> get education => english.value ? _educationEn : _educationPt;
+List<Project> get projects => english.value ? _projectsEn : _projectsPt;
+
+// ---------------------------------------------------------------- Português
+
 // TODO(JMGatsDev): preencher link do currículo (resumeUrl).
-const profile = Profile(
+const _profilePt = Profile(
   name: 'João Marcos Gatis',
   role: 'Desenvolvedor Mobile Flutter',
   headline:
@@ -174,7 +190,7 @@ const profile = Profile(
   resumeUrl: null,
 );
 
-const experiences = <Experience>[
+const _experiencesPt = <Experience>[
   Experience(
     company: 'Solos Brasil',
     role: 'Desenvolvedor Mobile Flutter',
@@ -211,7 +227,7 @@ const experiences = <Experience>[
   ),
 ];
 
-const skillGroups = <SkillGroup>[
+const _skillGroupsPt = <SkillGroup>[
   SkillGroup('Mobile', Icons.smartphone, [
     'Flutter',
     'Dart',
@@ -254,7 +270,7 @@ const skillGroups = <SkillGroup>[
   ]),
 ];
 
-const education = <Education>[
+const _educationPt = <Education>[
   Education(
     title: 'Bacharelado em Engenharia de Software',
     institution: 'UCSal – Universidade Católica do Salvador',
@@ -275,7 +291,7 @@ const education = <Education>[
   ),
 ];
 
-const projects = <Project>[
+const _projectsPt = <Project>[
   Project(
     title: 'Catálogo de Filmes',
     description:
@@ -403,6 +419,47 @@ const projects = <Project>[
     ],
   ),
   Project(
+    title: 'War of Genesis Wiki',
+    description:
+        'Wiki de fã do jogo War of Genesis: Idle Loot, com dados extraídos do '
+        'cache do jogo, builds por classe e level e calculadoras.',
+    tags: ['Astro', 'TypeScript', 'Dart', 'GitHub Pages'],
+    repoUrl: 'https://github.com/JMGatsDev/war_of_genesis_wiki',
+    icon: Icons.menu_book,
+    demoUrl: 'https://jmgatsdev.github.io/war_of_genesis_wiki/',
+    category: 'PROJETO PESSOAL · WIKI DE JOGO',
+    status: 'NO AR · VERSÃO 1.1',
+    about:
+        'Wiki não oficial, em português, do jogo War of Genesis: Idle Loot. '
+        'Reúne personagens, skills, equipamentos, itens, monstros, estágios e '
+        'drops, com builds por classe e level e calculadoras de level, farm e '
+        'pontos de skill.',
+    points: [
+      'Um script em Dart lê o cache do jogo (MessagePack) e gera os JSON que '
+          'o Astro transforma nas páginas do site',
+      'Builds validadas contra os dados do jogo e busca geral com sugestões '
+          'e ícones do jogo',
+      'Layout para celular (menu lateral, tabelas viram cartões) e deploy no '
+          'GitHub Pages por GitHub Actions',
+    ],
+    cover: [0, 1, 2],
+    screens: [
+      ProjectScreen(
+        'assets/projetos/war_of_genesis/1_inicio.jpg',
+        'Início da wiki, com a busca e os atalhos para cada seção.',
+      ),
+      ProjectScreen(
+        'assets/projetos/war_of_genesis/2_build.jpg',
+        'Build por classe e level: skills em ordem de prioridade, asa, runa '
+            'e pet.',
+      ),
+      ProjectScreen(
+        'assets/projetos/war_of_genesis/3_equipamentos.jpg',
+        'Lista de equipamentos com filtros.',
+      ),
+    ],
+  ),
+  Project(
     title: 'Vakinha Burger',
     description:
         'App de delivery de hambúrgueres feito na Dart Week: login, cardápio da API, '
@@ -416,6 +473,324 @@ const projects = <Project>[
     description:
         'App Android nativo em Java, em desenvolvimento. Já tem o cadastro de '
         'usuário com Firebase Auth; login, cardápio e pedidos são os próximos passos.',
+    tags: ['Java', 'Android', 'Firebase Auth'],
+    repoUrl: 'https://github.com/JMGatsDev/delivery',
+    icon: Icons.delivery_dining,
+  ),
+];
+
+// ------------------------------------------------------------------ English
+
+const _profileEn = Profile(
+  name: 'João Marcos Gatis',
+  role: 'Flutter Mobile Developer',
+  headline:
+      '5+ years building Flutter apps for Android and iOS, '
+      'from architecture to release on Google Play and the App Store.',
+  location: 'Salvador, Brazil',
+  about:
+      "I'm a mobile developer with 5+ years of experience in Flutter and Dart, "
+      'working across the full lifecycle of Android and iOS apps. I work with '
+      'Clean Architecture, MVVM and BLoC/Cubit, REST API integration, Firebase '
+      'and Google Maps, and I have migrated native Android (Java) apps to '
+      'Flutter.\n\n'
+      'Day to day, I work in agile teams, review code, mentor junior developers '
+      'and gather requirements directly with clients, turning business needs '
+      'into app features.',
+  highlights: [
+    Highlight('5+', 'years with Flutter'),
+    Highlight('Android + iOS', 'one codebase'),
+    Highlight('Play + App Store', 'published apps'),
+  ],
+  githubUrl: 'https://github.com/JMGatsDev',
+  linkedinUrl: 'https://www.linkedin.com/in/joaomarcosgatis/',
+  email: 'joaodev2001@gmail.com',
+  resumeUrl: null,
+);
+
+const _experiencesEn = <Experience>[
+  Experience(
+    company: 'Solos Brasil',
+    role: 'Flutter Mobile Developer',
+    period: 'Mar 2021 – Present',
+    current: true,
+    bullets: [
+      'Build and maintain Flutter apps for Android and iOS, from architecture '
+          'to store release, for service marketplace and operational data '
+          'collection clients.',
+      'Contribute to architecture decisions (MVVM + BLoC, Flutter Modular, '
+          "Provider) and to defining the team's coding standards.",
+      'Review pull requests to ensure Clean Code, SOLID and the agreed '
+          'architecture, and support junior developers.',
+      'Built geolocation-based service provider search with Google Maps and '
+          'REST APIs, the core feature of a marketplace app.',
+      'Integrate Firebase (Auth, Cloud Messaging and Storage) for '
+          'authentication, push notifications and file uploads.',
+      'Internationalize apps with l10n, such as an app available in 3 '
+          'languages, preparing them for new markets.',
+      'Gather requirements with clients and work in Scrum/Kanban sprints.',
+    ],
+  ),
+  Experience(
+    company: 'Horizon – Inovação e Tecnologia',
+    role: 'Flutter/Android Mobile Developer (Freelance)',
+    period: 'Oct 2024 – Mar 2025',
+    bullets: [
+      'Migrated native Android (Java) apps to Flutter, unifying Android and '
+          'iOS into a single codebase.',
+      'Maintained the legacy Java app ACE in production, fixing critical bugs '
+          'and improving stability.',
+    ],
+  ),
+];
+
+const _skillGroupsEn = <SkillGroup>[
+  SkillGroup('Mobile', Icons.smartphone, [
+    'Flutter',
+    'Dart',
+    'Native Android (Java)',
+    'iOS (via Flutter)',
+  ]),
+  SkillGroup('Architecture', Icons.account_tree_outlined, [
+    'Clean Architecture',
+    'MVVM',
+    'MVC',
+    'SOLID',
+    'Clean Code',
+  ]),
+  SkillGroup('State management', Icons.sync_alt, [
+    'BLoC/Cubit',
+    'Provider',
+    'Flutter Modular',
+    'GetX',
+    'Riverpod',
+  ]),
+  SkillGroup('Integrations', Icons.hub_outlined, [
+    'REST APIs',
+    'Google Maps API',
+    'Firebase Auth',
+    'Cloud Messaging',
+    'Firebase Storage',
+    'Internationalization (l10n)',
+  ]),
+  SkillGroup('Tools and processes', Icons.build_outlined, [
+    'Git',
+    'GitLab',
+    'Code review',
+    'Scrum',
+    'Kanban',
+    'Google Play and App Store',
+  ]),
+  SkillGroup('Languages', Icons.translate, [
+    'Portuguese (native)',
+    'English (intermediate)',
+  ]),
+];
+
+const _educationEn = <Education>[
+  Education(
+    title: "Bachelor's in Software Engineering",
+    institution: 'UCSal – Catholic University of Salvador',
+    period: '2019 – 2025',
+    icon: Icons.school_outlined,
+  ),
+  Education(
+    title: 'Academia do Flutter',
+    institution: 'Course',
+    period: '2024',
+    icon: Icons.workspace_premium_outlined,
+  ),
+  Education(
+    title: 'Building Android/iOS/Web Apps with Flutter',
+    institution: 'Udemy',
+    period: '2021',
+    icon: Icons.workspace_premium_outlined,
+  ),
+];
+
+const _projectsEn = <Project>[
+  Project(
+    title: 'Movie Catalog',
+    description:
+        'Popular and top-rated movies from the TMDB API, with search, genre '
+        'filter, Google sign-in and favorites stored in Firestore.',
+    tags: ['Flutter', 'GetX', 'Firebase', 'REST API'],
+    repoUrl: 'https://github.com/JMGatsDev/Catalogo-de-Filmes',
+    icon: Icons.movie,
+    highlight: true,
+  ),
+  Project(
+    title: 'DW Barbershop',
+    description:
+        'Barbershop management: add, search and edit staff, a schedule for '
+        'each barber and client booking, with admin and staff roles.',
+    tags: ['Flutter', 'Riverpod', 'MVVM', 'Dio'],
+    repoUrl: 'https://github.com/JMGatsDev/dw_barbershop',
+    icon: Icons.content_cut,
+    highlight: true,
+    slug: 'barbershop',
+    category: 'PERSONAL PROJECT · BARBERSHOP MANAGEMENT',
+    status: 'UPDATED IN 2026',
+    about:
+        'An app for barbershop owners to organize their team and schedule: '
+        'they register the shop and its staff, each barber has their own '
+        'schedule and clients are booked into free slots. It started at Dart '
+        'Week and was updated to Flutter 3.47 and Riverpod 3, gaining search, '
+        'editing, deletion and a new look.',
+    points: [
+      'MVVM with Riverpod 3 and code generation: each screen has a screen, '
+          'view model and state',
+      'Errors handled with a custom Either, and the access token injected '
+          'into requests by a Dio interceptor',
+      'Two access roles (admin and staff), a calendar schedule with '
+          'Syncfusion and a local API that starts along with the app',
+    ],
+    cover: [2, 4, 5],
+    screens: [
+      ProjectScreen(
+        'assets/projetos/barbershop/1_login.jpg',
+        'Email and password login, for admins or staff.',
+      ),
+      ProjectScreen(
+        'assets/projetos/barbershop/2_criar_conta.jpg',
+        'Admin sign-up. Next, they register the barbershop with its opening '
+            'days and hours.',
+      ),
+      ProjectScreen(
+        'assets/projetos/barbershop/3_home_adm.jpg',
+        'Admin home: staff list with search, editing and deletion, plus '
+            "shortcuts to book a client or see each barber's schedule.",
+      ),
+      ProjectScreen(
+        'assets/projetos/barbershop/4_editar_colaborador.jpg',
+        'Editing a staff member: details, working days and hours.',
+      ),
+      ProjectScreen(
+        'assets/projetos/barbershop/5_agendar_cliente.jpg',
+        'Booking: client name, a date on the calendar and one of the staff '
+            "member's free slots.",
+      ),
+      ProjectScreen(
+        'assets/projetos/barbershop/6_agenda.jpg',
+        "Staff member's schedule in calendar view.",
+      ),
+      ProjectScreen(
+        'assets/projetos/barbershop/7_detalhe_agendamento.jpg',
+        'Tapping a slot in the schedule shows the client, date and time.',
+      ),
+      ProjectScreen(
+        'assets/projetos/barbershop/8_home_colaborador.jpg',
+        'Staff home: how many clients they have today, and shortcuts to book '
+            'and see their own schedule.',
+      ),
+    ],
+  ),
+  Project(
+    title: 'Job Timer',
+    description:
+        'Time tracking per project and task, with a chart of hours used vs. '
+        'estimated and data stored offline on the device.',
+    tags: ['Flutter', 'Modular', 'Bloc', 'Isar', 'Firebase'],
+    repoUrl: 'https://github.com/JMGatsDev/timer',
+    icon: Icons.timer,
+    highlight: true,
+  ),
+  Project(
+    title: 'Nordeste Jiu-Jitsu',
+    description:
+        "Website for Sensei Marcos Alemão's team, where I'm a contributor: "
+        'contact, class schedule and event gallery, with automatic deploys.',
+    tags: ['Astro', 'TypeScript', 'GitHub Actions', 'GitHub Pages'],
+    icon: Icons.sports_martial_arts,
+    demoUrl: 'https://senseimarcosalemaonordestejiujitsu.github.io/',
+    category: 'COLLABORATION · JIU-JITSU TEAM WEBSITE',
+    status: 'LIVE',
+    about:
+        'Website for the MMA Nordeste Jiu-Jitsu team, led by Sensei Marcos '
+        "Alemão in Salvador, where I'm a contributor. It brings together the "
+        "team's introduction, classes, contact info and a gallery with photos "
+        "from the team's events.",
+    points: [
+      'Built with Astro, deployed to GitHub Pages by GitHub Actions on every '
+          'push to main',
+      'Each event is a folder of photos: its name (YYYY-MM-...) sets the date '
+          'and order, with no code changes needed',
+      'WhatsApp, Instagram, address and schedule live in a JSON file editable '
+          'right on GitHub, and a script shrinks the photos before upload',
+    ],
+    cover: [0, 1, 2],
+    screens: [
+      ProjectScreen(
+        'assets/projetos/sensei/1_inicio.jpg',
+        'Home: team introduction and shortcuts to the trial class and the '
+            'schedule.',
+      ),
+      ProjectScreen(
+        'assets/projetos/sensei/2_eventos.jpg',
+        'Event gallery, built from the photo folders.',
+      ),
+      ProjectScreen(
+        'assets/projetos/sensei/3_evento.jpg',
+        'Event page, with every photo ready to enlarge.',
+      ),
+    ],
+  ),
+  Project(
+    title: 'War of Genesis Wiki',
+    description:
+        'Fan wiki for the game War of Genesis: Idle Loot, with data extracted '
+        "from the game's cache, builds by class and level, and calculators.",
+    tags: ['Astro', 'TypeScript', 'Dart', 'GitHub Pages'],
+    repoUrl: 'https://github.com/JMGatsDev/war_of_genesis_wiki',
+    icon: Icons.menu_book,
+    demoUrl: 'https://jmgatsdev.github.io/war_of_genesis_wiki/',
+    category: 'PERSONAL PROJECT · GAME WIKI',
+    status: 'LIVE · VERSION 1.1',
+    about:
+        'An unofficial, Portuguese-language wiki for the game War of Genesis: '
+        'Idle Loot. It covers characters, skills, equipment, items, monsters, '
+        'stages and drops, with builds by class and level and level, farming '
+        'and skill point calculators.',
+    points: [
+      "A Dart script reads the game's cache (MessagePack) and generates the "
+          'JSON files that Astro turns into the site pages',
+      'Builds validated against the game data, and a global search with '
+          'suggestions and in-game icons',
+      'Mobile layout (side menu, tables become cards) and deploys to GitHub '
+          'Pages via GitHub Actions',
+    ],
+    cover: [0, 1, 2],
+    screens: [
+      ProjectScreen(
+        'assets/projetos/war_of_genesis/1_inicio.jpg',
+        'Wiki home, with search and shortcuts to each section.',
+      ),
+      ProjectScreen(
+        'assets/projetos/war_of_genesis/2_build.jpg',
+        'Build by class and level: skills in priority order, wings, rune '
+            'and pet.',
+      ),
+      ProjectScreen(
+        'assets/projetos/war_of_genesis/3_equipamentos.jpg',
+        'Equipment list with filters.',
+      ),
+    ],
+  ),
+  Project(
+    title: 'Vakinha Burger',
+    description:
+        'Burger delivery app built during Dart Week: login, menu from the API, '
+        'item details with quantity and a bag with the total. MVC with Cubit, '
+        'Provider and Dio.',
+    tags: ['Flutter', 'Cubit', 'Provider', 'Dio'],
+    repoUrl: 'https://github.com/JMGatsDev/vakinha_app',
+    icon: Icons.lunch_dining,
+  ),
+  Project(
+    title: 'Delivery (Android)',
+    description:
+        'Native Android app in Java, in progress. User sign-up with Firebase '
+        'Auth is done; login, menu and orders are next.',
     tags: ['Java', 'Android', 'Firebase Auth'],
     repoUrl: 'https://github.com/JMGatsDev/delivery',
     icon: Icons.delivery_dining,

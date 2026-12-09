@@ -22,6 +22,18 @@ class _PortfolioAppState extends State<PortfolioApp> {
     });
   }
 
+  void _toggleLanguage() {
+    setState(() => english.value = !english.value);
+    // Os textos vêm de getters globais e vários widgets são const, que o
+    // Flutter não reconstrói sozinho: marca a árvore toda (mantém rolagem).
+    void mark(Element e) {
+      e.markNeedsBuild();
+      e.visitChildren(mark);
+    }
+
+    (context as Element).visitChildren(mark);
+  }
+
   ThemeData _theme(Brightness brightness) {
     final base = ColorScheme.fromSeed(
       seedColor: const Color(0xFF0EA5E9),
@@ -45,7 +57,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'João Marcos Gatis | Desenvolvedor Mobile Flutter',
+      title: '${profile.name} | ${profile.role}',
       debugShowCheckedModeBanner: false,
       theme: _theme(Brightness.light),
       darkTheme: _theme(Brightness.dark),
@@ -72,6 +84,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
           settings: settings,
           builder: (context) => HomePage(
             onToggleTheme: () => _toggleTheme(Theme.of(context).brightness),
+            onToggleLanguage: _toggleLanguage,
           ),
         );
       },

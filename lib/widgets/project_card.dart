@@ -62,7 +62,7 @@ class _ProjectCardState extends State<ProjectCard> {
                         const Spacer(),
                         if (p.highlight)
                           Text(
-                            'DESTAQUE',
+                            tr('DESTAQUE', 'FEATURED'),
                             style: theme.textTheme.labelSmall?.copyWith(
                               color: scheme.primary,
                               fontWeight: FontWeight.w800,
@@ -100,13 +100,13 @@ class _ProjectCardState extends State<ProjectCard> {
                           TextButton.icon(
                             onPressed: () => openLink(p.repoUrl!),
                             icon: const Icon(Icons.code, size: 18),
-                            label: const Text('Código'),
+                            label: Text(tr('Código', 'Code')),
                           ),
                         if (p.demoUrl != null)
                           TextButton.icon(
                             onPressed: () => openLink(p.demoUrl!),
                             icon: const Icon(Icons.open_in_new, size: 18),
-                            label: const Text('Ver projeto'),
+                            label: Text(tr('Ver projeto', 'View project')),
                           ),
                       ],
                     ),

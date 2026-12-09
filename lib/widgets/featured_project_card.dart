@@ -171,19 +171,19 @@ class _Info extends StatelessWidget {
               FilledButton.icon(
                 onPressed: () => openLink(project.demoUrl!),
                 icon: const Icon(Icons.open_in_new, size: 18),
-                label: const Text('Ver projeto'),
+                label: Text(tr('Ver projeto', 'View project')),
               )
             else if (project.hasPage)
               FilledButton.icon(
                 onPressed: () => openProjectPage(context, project),
                 icon: const Icon(Icons.arrow_forward, size: 18),
-                label: const Text('Ver o projeto'),
+                label: Text(tr('Ver o projeto', 'See the project')),
               ),
             if (project.repoUrl != null)
               TextButton.icon(
                 onPressed: () => openLink(project.repoUrl!),
                 icon: const Icon(Icons.code, size: 18),
-                label: const Text('Código'),
+                label: Text(tr('Código', 'Code')),
               ),
           ],
         ),

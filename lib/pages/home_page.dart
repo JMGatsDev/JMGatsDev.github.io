@@ -9,9 +9,14 @@ import '../widgets/resume_sections.dart';
 import '../widgets/section.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key, required this.onToggleTheme});
+  const HomePage({
+    super.key,
+    required this.onToggleTheme,
+    required this.onToggleLanguage,
+  });
 
   final VoidCallback onToggleTheme;
+  final VoidCallback onToggleLanguage;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -39,11 +44,11 @@ class _HomePageState extends State<HomePage> {
     final isWide = MediaQuery.sizeOf(context).width >= 900;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final navItems = {
-      'Sobre': _aboutKey,
-      'Experiência': _experienceKey,
-      'Projetos': _projectsKey,
-      'Habilidades': _skillsKey,
-      'Contato': _contactKey,
+      tr('Sobre', 'About'): _aboutKey,
+      tr('Experiência', 'Experience'): _experienceKey,
+      tr('Projetos', 'Projects'): _projectsKey,
+      tr('Habilidades', 'Skills'): _skillsKey,
+      tr('Contato', 'Contact'): _contactKey,
     };
 
     return Scaffold(
@@ -64,8 +69,19 @@ class _HomePageState extends State<HomePage> {
                 onPressed: () => _scrollTo(item.value),
                 child: Text(item.key),
               ),
+          // Mostra o idioma para o qual o botão muda.
+          TextButton(
+            onPressed: widget.onToggleLanguage,
+            child: Text(
+              tr('EN', 'PT'),
+              semanticsLabel: tr('Switch to English', 'Mudar para português'),
+              style: const TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ),
           IconButton(
-            tooltip: isDark ? 'Modo claro' : 'Modo escuro',
+            tooltip: isDark
+                ? tr('Modo claro', 'Light mode')
+                : tr('Modo escuro', 'Dark mode'),
             onPressed: widget.onToggleTheme,
             icon: Icon(isDark ? Icons.light_mode : Icons.dark_mode),
           ),
@@ -90,33 +106,39 @@ class _HomePageState extends State<HomePage> {
               const _Hero(),
               Section(
                 key: _aboutKey,
-                title: 'Sobre mim',
+                title: tr('Sobre mim', 'About me'),
                 child: const Reveal(
                   child: Glass(padding: EdgeInsets.all(28), child: _About()),
                 ),
               ),
               Section(
                 key: _experienceKey,
-                title: 'Experiência',
+                title: tr('Experiência', 'Experience'),
                 child: const ExperienceTimeline(),
               ),
               Section(
                 key: _projectsKey,
-                title: 'Projetos',
-                subtitle:
-                    'Projetos pessoais e de estudo, com código aberto no GitHub. '
-                    'Clique em um card para ver o código.',
+                title: tr('Projetos', 'Projects'),
+                subtitle: tr(
+                  'Projetos pessoais e de estudo, com código aberto no GitHub. '
+                      'Clique em um card para ver o código.',
+                  'Personal and study projects, open source on GitHub. '
+                      'Click a card to see the code.',
+                ),
                 child: const _ProjectsGrid(),
               ),
               Section(
                 key: _skillsKey,
-                title: 'Habilidades',
+                title: tr('Habilidades', 'Skills'),
                 child: const SkillsGrid(),
               ),
-              Section(title: 'Formação e cursos', child: const EducationList()),
+              Section(
+                title: tr('Formação e cursos', 'Education and courses'),
+                child: const EducationList(),
+              ),
               Section(
                 key: _contactKey,
-                title: 'Contato',
+                title: tr('Contato', 'Contact'),
                 child: const Reveal(
                   child: Glass(padding: EdgeInsets.all(28), child: _Contact()),
                 ),
@@ -155,7 +177,7 @@ class _Hero extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Olá, eu sou',
+                  tr('Olá, eu sou', "Hi, I'm"),
                   style: theme.textTheme.titleMedium?.copyWith(
                     color: scheme.primary,
                     fontWeight: FontWeight.w600,
@@ -217,7 +239,7 @@ class _Hero extends StatelessWidget {
                     FilledButton.icon(
                       onPressed: () => openLink(profile.githubUrl),
                       icon: const Icon(Icons.code),
-                      label: const Text('Meu GitHub'),
+                      label: Text(tr('Meu GitHub', 'My GitHub')),
                     ),
                     if (profile.linkedinUrl != null)
                       OutlinedButton.icon(
@@ -229,7 +251,7 @@ class _Hero extends StatelessWidget {
                       OutlinedButton.icon(
                         onPressed: () => openLink(profile.resumeUrl!),
                         icon: const Icon(Icons.description_outlined),
-                        label: const Text('Currículo'),
+                        label: Text(tr('Currículo', 'Résumé')),
                       ),
                   ],
                 ),
@@ -325,7 +347,10 @@ class _Contact extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Quer conversar sobre um projeto ou oportunidade? Me chame:',
+          tr(
+            'Quer conversar sobre um projeto ou oportunidade? Me chame:',
+            "Want to talk about a project or opportunity? Reach out:",
+          ),
           style: theme.textTheme.bodyLarge?.copyWith(fontSize: 17),
         ),
         const SizedBox(height: 20),
@@ -366,7 +391,7 @@ class _Footer extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
       child: Text(
-        '© ${DateTime.now().year} ${profile.name} · Feito com Flutter 💙',
+        '© ${DateTime.now().year} ${profile.name} · ${tr('Feito com Flutter', 'Made with Flutter')} 💙',
         textAlign: TextAlign.center,
         style: theme.textTheme.bodySmall?.copyWith(
           color: theme.colorScheme.onSurfaceVariant,
