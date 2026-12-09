@@ -57,10 +57,16 @@ class _HomePageState extends State<HomePage> {
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         flexibleSpace: const GlassBar(),
-        titleSpacing: 24,
-        title: Text(
-          profile.name,
-          style: const TextStyle(fontWeight: FontWeight.w800),
+        // No celular os 3 botões da direita disputam espaço com o nome.
+        titleSpacing: isWide ? 24 : 16,
+        // Em telas bem estreitas (360px) o nome encolhe em vez de cortar.
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            profile.name,
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
         ),
         actions: [
           if (isWide)
@@ -72,6 +78,11 @@ class _HomePageState extends State<HomePage> {
           // Mostra o idioma para o qual o botão muda.
           TextButton(
             onPressed: widget.onToggleLanguage,
+            // Sem a largura mínima de 64px do TextButton: "EN" cabe em 40.
+            style: TextButton.styleFrom(
+              minimumSize: const Size(40, 40),
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+            ),
             child: Text(
               tr('EN', 'PT'),
               semanticsLabel: tr('Switch to English', 'Mudar para português'),
@@ -95,7 +106,7 @@ class _HomePageState extends State<HomePage> {
                   PopupMenuItem(value: item.value, child: Text(item.key)),
               ],
             ),
-          const SizedBox(width: 12),
+          SizedBox(width: isWide ? 12 : 4),
         ],
       ),
       body: GlassBackground(
