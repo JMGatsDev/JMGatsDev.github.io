@@ -188,11 +188,12 @@ const experiences = <Experience>[
           'Provider) e na definição dos padrões de código do time.',
       'Faço code review dos pull requests, garantindo Clean Code, SOLID e a '
           'arquitetura definida, e apoio o desenvolvimento de devs juniores.',
-      'Desenvolvi a busca de prestadores de serviço por geolocalização com Google '
+      'Desenvolvo a busca de prestadores de serviço por geolocalização com Google '
           'Maps e APIs REST, funcionalidade central de um app de marketplace.',
-      'Integrei Firebase (Auth, Cloud Messaging e Storage) para autenticação, '
+      'Integro Firebase (Auth, Cloud Messaging e Storage) para autenticação, '
           'notificações push e upload de arquivos.',
-      'Internacionalizei um app para 3 idiomas (l10n), preparando-o para outros mercados.',
+      'Internacionalizo apps com l10n, como um app disponível em 3 idiomas, '
+          'preparando-os para outros mercados.',
       'Participo do levantamento de requisitos com clientes e trabalho em sprints '
           'com Scrum/Kanban.',
     ],
@@ -200,7 +201,7 @@ const experiences = <Experience>[
   Experience(
     company: 'Horizon – Inovação e Tecnologia',
     role: 'Desenvolvedor Mobile Flutter/Android (Freelancer)',
-    period: 'Set/2024 – Mar/2025',
+    period: 'Out/2024 – Mar/2025',
     bullets: [
       'Migrei apps Android nativos (Java) para Flutter, unificando Android e iOS '
           'em uma única base de código.',
