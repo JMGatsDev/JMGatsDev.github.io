@@ -61,6 +61,7 @@ flutter:
   assets:
     - assets/projetos/barbershop/
     - assets/projetos/sensei/
+    - assets/projetos/timer/
     - assets/projetos/war_of_genesis/
 
   # To add assets to your application, add an assets section, like this:

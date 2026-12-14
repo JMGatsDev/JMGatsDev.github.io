@@ -372,12 +372,67 @@ const _projectsPt = <Project>[
   Project(
     title: 'Job Timer',
     description:
-        'Controle de horas por projeto e task, com gráfico de horas usadas × '
-        'estimadas e dados salvos offline no aparelho.',
+        'Controle de horas por projeto: cronômetro que roda com o app '
+        'fechado, valor por hora, prazos, resumo por etiqueta e widget.',
     tags: ['Flutter', 'Modular', 'Bloc', 'Isar', 'Firebase'],
     repoUrl: 'https://github.com/JMGatsDev/timer',
     icon: Icons.timer,
     highlight: true,
+    slug: 'timer',
+    category: 'PROJETO PESSOAL · CONTROLE DE HORAS',
+    status: 'ATUALIZADO EM 2026',
+    about:
+        'App para controlar as horas gastas em projetos: você define a '
+        'estimativa, marca o tempo das tasks e vê quanto foi usado, quanto '
+        'falta e quanto foi faturado. Começou na Academia do Flutter e em 2026 '
+        'ganhou cronômetro em segundo plano, sessões, lançamento manual, '
+        'resumos, lembretes, widget e um visual novo em Material 3.',
+    points: [
+      'Flutter Modular + Bloc/Cubit, em camadas, com Isar como banco local: '
+          'tudo funciona offline',
+      'Cronômetro que continua com o app fechado, notificação fixa com botão '
+          'Pausar e widget nativo em Kotlin com home_widget',
+      'Resumo semanal e mensal por projeto e etiqueta, com exportação em CSV, '
+          'e login com Google pelo Firebase Auth',
+    ],
+    cover: [0, 1, 5],
+    screens: [
+      ProjectScreen(
+        'assets/projetos/timer/1_home.jpg',
+        'Home: projetos com cliente, prazo e progresso, e o cronômetro que '
+            'está rodando no topo.',
+      ),
+      ProjectScreen(
+        'assets/projetos/timer/2_detalhe.jpg',
+        'Detalhe do projeto: horas usadas, restantes e faturadas, gráfico e '
+            'tasks com etiquetas.',
+      ),
+      ProjectScreen(
+        'assets/projetos/timer/3_sessoes.jpg',
+        'Sessões da task: cada início e parada fica registrado com data e '
+            'hora.',
+      ),
+      ProjectScreen(
+        'assets/projetos/timer/4_lancar_tempo.jpg',
+        'Lançamento manual de horas, para o tempo que não foi cronometrado.',
+      ),
+      ProjectScreen(
+        'assets/projetos/timer/5_editar_projeto.jpg',
+        'Projeto com cliente, estimativa, valor por hora, prazo e cor.',
+      ),
+      ProjectScreen(
+        'assets/projetos/timer/6_resumo.jpg',
+        'Resumo do mês: horas por dia, por projeto e por etiqueta.',
+      ),
+      ProjectScreen(
+        'assets/projetos/timer/7_widget.jpg',
+        'Widget na tela inicial com o cronômetro em andamento.',
+      ),
+      ProjectScreen(
+        'assets/projetos/timer/8_configuracoes.jpg',
+        'Lembrete diário, aviso de prazo e escolha de tema.',
+      ),
+    ],
   ),
   Project(
     title: 'Nordeste Jiu-Jitsu',
@@ -688,12 +743,67 @@ const _projectsEn = <Project>[
   Project(
     title: 'Job Timer',
     description:
-        'Time tracking per project and task, with a chart of hours used vs. '
-        'estimated and data stored offline on the device.',
+        'Time tracking per project: a stopwatch that keeps running with the '
+        'app closed, hourly rate, deadlines, summaries by tag and a widget.',
     tags: ['Flutter', 'Modular', 'Bloc', 'Isar', 'Firebase'],
     repoUrl: 'https://github.com/JMGatsDev/timer',
     icon: Icons.timer,
     highlight: true,
+    slug: 'timer',
+    category: 'PERSONAL PROJECT · TIME TRACKING',
+    status: 'UPDATED IN 2026',
+    about:
+        'An app to track the hours spent on projects: you set the estimate, '
+        'time your tasks and see how much was used, how much is left and how '
+        'much was billed. It started at Academia do Flutter and in 2026 gained '
+        'a background stopwatch, sessions, manual entries, summaries, '
+        'reminders, a widget and a new Material 3 look.',
+    points: [
+      'Flutter Modular + Bloc/Cubit in layers, with Isar as the local '
+          'database: everything works offline',
+      'A stopwatch that keeps running with the app closed, a persistent '
+          'notification with a Pause button and a native Kotlin widget with '
+          'home_widget',
+      'Weekly and monthly summaries by project and tag with CSV export, and '
+          'Google sign-in with Firebase Auth',
+    ],
+    cover: [0, 1, 5],
+    screens: [
+      ProjectScreen(
+        'assets/projetos/timer/1_home.jpg',
+        'Home: projects with client, deadline and progress, and the running '
+            'stopwatch at the top.',
+      ),
+      ProjectScreen(
+        'assets/projetos/timer/2_detalhe.jpg',
+        'Project details: hours used, left and billed, a chart and tasks with '
+            'tags.',
+      ),
+      ProjectScreen(
+        'assets/projetos/timer/3_sessoes.jpg',
+        'Task sessions: every start and stop is logged with date and time.',
+      ),
+      ProjectScreen(
+        'assets/projetos/timer/4_lancar_tempo.jpg',
+        'Manual time entry, for time that was not tracked live.',
+      ),
+      ProjectScreen(
+        'assets/projetos/timer/5_editar_projeto.jpg',
+        'A project with client, estimate, hourly rate, deadline and color.',
+      ),
+      ProjectScreen(
+        'assets/projetos/timer/6_resumo.jpg',
+        'Monthly summary: hours per day, per project and per tag.',
+      ),
+      ProjectScreen(
+        'assets/projetos/timer/7_widget.jpg',
+        'Home screen widget with the running stopwatch.',
+      ),
+      ProjectScreen(
+        'assets/projetos/timer/8_configuracoes.jpg',
+        'Daily reminder, deadline alerts and theme choice.',
+      ),
+    ],
   ),
   Project(
     title: 'Nordeste Jiu-Jitsu',
