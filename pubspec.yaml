@@ -60,6 +60,7 @@ flutter:
 
   assets:
     - assets/projetos/barbershop/
+    - assets/projetos/filmes/
     - assets/projetos/sensei/
     - assets/projetos/timer/
     - assets/projetos/war_of_genesis/

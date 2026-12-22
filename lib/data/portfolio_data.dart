@@ -295,12 +295,57 @@ const _projectsPt = <Project>[
   Project(
     title: 'Catálogo de Filmes',
     description:
-        'Filmes populares e mais bem avaliados da API do TMDB, com busca, filtro '
-        'por gênero, login Google e favoritos no Firestore.',
+        'Catálogo do TMDB com busca, filtro por gênero, trailer, onde assistir '
+        'no Brasil e favoritos no Firestore, com login Google e tema escuro.',
     tags: ['Flutter', 'GetX', 'Firebase', 'API REST'],
     repoUrl: 'https://github.com/JMGatsDev/Catalogo-de-Filmes',
     icon: Icons.movie,
     highlight: true,
+    slug: 'filmes',
+    category: 'PROJETO PESSOAL · CATÁLOGO DE FILMES',
+    status: 'ATUALIZADO EM 2026',
+    about:
+        'App para descobrir filmes com os dados do TMDB: destaques, mais '
+        'populares e mais bem avaliados, busca em todo o catálogo e filtro por '
+        'gênero. Cada filme mostra sinopse, elenco, trailer no YouTube e os '
+        'streamings onde está disponível no Brasil. Em 2026 ganhou paginação, '
+        'onde assistir, testes com CI e um visual novo em tema escuro.',
+    points: [
+      'GetX em camadas: cada módulo tem page, controller e binding, e os '
+          'controllers usam services e repositories',
+      'Firebase Auth com login Google, favoritos no Cloud Firestore e chave '
+          'do TMDB fora do código, lida do Remote Config',
+      'Testes de login, paginação, busca, detalhes, favoritos e tela pequena '
+          'com letra grande, rodando no GitHub Actions a cada PR',
+    ],
+    cover: [1, 3, 5],
+    screens: [
+      ProjectScreen(
+        'assets/projetos/filmes/1_login.jpg',
+        'Abertura com login pelo Google.',
+      ),
+      ProjectScreen(
+        'assets/projetos/filmes/2_home.jpg',
+        'Início com filmes em destaque, mais populares e mais bem avaliados, '
+            'que carregam mais ao rolar.',
+      ),
+      ProjectScreen(
+        'assets/projetos/filmes/3_busca.jpg',
+        'Busca por nome em todo o TMDB, com filtro por gênero.',
+      ),
+      ProjectScreen(
+        'assets/projetos/filmes/4_detalhe.jpg',
+        'Detalhe do filme: nota, duração, gêneros, sinopse e trailer.',
+      ),
+      ProjectScreen(
+        'assets/projetos/filmes/5_onde_assistir.jpg',
+        'Onde assistir no Brasil, elenco e pôsteres.',
+      ),
+      ProjectScreen(
+        'assets/projetos/filmes/6_favoritos.jpg',
+        'Favoritos salvos na nuvem, visíveis só para o próprio usuário.',
+      ),
+    ],
   ),
   Project(
     title: 'DW Barbershop',
@@ -667,12 +712,57 @@ const _projectsEn = <Project>[
   Project(
     title: 'Movie Catalog',
     description:
-        'Popular and top-rated movies from the TMDB API, with search, genre '
-        'filter, Google sign-in and favorites stored in Firestore.',
+        'TMDB catalog with search, genre filter, trailers, where to watch in '
+        'Brazil and favorites in Firestore, with Google sign-in and a dark theme.',
     tags: ['Flutter', 'GetX', 'Firebase', 'REST API'],
     repoUrl: 'https://github.com/JMGatsDev/Catalogo-de-Filmes',
     icon: Icons.movie,
     highlight: true,
+    slug: 'filmes',
+    category: 'PERSONAL PROJECT · MOVIE CATALOG',
+    status: 'UPDATED IN 2026',
+    about:
+        'An app to discover movies with TMDB data: featured, most popular and '
+        'top-rated titles, search across the whole catalog and a genre filter. '
+        'Each movie shows its synopsis, cast, YouTube trailer and the streaming '
+        'services where it is available in Brazil. In 2026 it gained '
+        'pagination, where to watch, tests with CI and a new dark look.',
+    points: [
+      'GetX in layers: each module has a page, controller and binding, and '
+          'controllers use services and repositories',
+      'Firebase Auth with Google sign-in, favorites in Cloud Firestore and the '
+          'TMDB key kept out of the code, read from Remote Config',
+      'Tests for login, pagination, search, details, favorites and small '
+          'screens with large text, running on GitHub Actions on every PR',
+    ],
+    cover: [1, 3, 5],
+    screens: [
+      ProjectScreen(
+        'assets/projetos/filmes/1_login.jpg',
+        'Opening screen with Google sign-in.',
+      ),
+      ProjectScreen(
+        'assets/projetos/filmes/2_home.jpg',
+        'Home with featured, most popular and top-rated movies, loading more '
+            'as you scroll.',
+      ),
+      ProjectScreen(
+        'assets/projetos/filmes/3_busca.jpg',
+        'Search by title across all of TMDB, with a genre filter.',
+      ),
+      ProjectScreen(
+        'assets/projetos/filmes/4_detalhe.jpg',
+        'Movie details: rating, runtime, genres, synopsis and trailer.',
+      ),
+      ProjectScreen(
+        'assets/projetos/filmes/5_onde_assistir.jpg',
+        'Where to watch in Brazil, cast and posters.',
+      ),
+      ProjectScreen(
+        'assets/projetos/filmes/6_favoritos.jpg',
+        'Favorites saved in the cloud, visible only to their owner.',
+      ),
+    ],
   ),
   Project(
     title: 'DW Barbershop',
