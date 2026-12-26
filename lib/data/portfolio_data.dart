@@ -562,11 +562,48 @@ const _projectsPt = <Project>[
   Project(
     title: 'Vakinha Burger',
     description:
-        'App de delivery de hambúrgueres feito na Dart Week: login, cardápio da API, '
-        'detalhe com quantidade e sacola com total. MVC com Cubit, Provider e Dio.',
+        'Delivery de hambúrgueres: cardápio com busca, sacola editável, pedido '
+        'com endereço e forma de pagamento, e histórico em Meus pedidos.',
     tags: ['Flutter', 'Cubit', 'Provider', 'Dio'],
     repoUrl: 'https://github.com/JMGatsDev/vakinha_app',
     icon: Icons.lunch_dining,
+    slug: 'vakinha',
+    category: 'PROJETO PESSOAL · DELIVERY DE HAMBÚRGUERES',
+    status: 'ATUALIZADO EM 2026',
+    about:
+        'App de delivery de hambúrgueres: o usuário cria a conta, escolhe os '
+        'lanches no cardápio, ajusta a sacola e envia o pedido com o endereço '
+        'e a forma de pagamento na entrega. Começou na Dart Week e em 2026 '
+        'ganhou envio e histórico de pedidos, busca, sessão que se renova '
+        'sozinha e um visual novo com painéis de vidro.',
+    points: [
+      'MVC com Cubit: cada página tem page, controller, state e router, com '
+          'as dependências injetadas pelo Provider',
+      'Interceptor do Dio que renova o token vencido e repete a requisição, '
+          'com os tokens criptografados no aparelho',
+      'Testes de login, cardápio, pedidos e renovação do token, inclusive com '
+          'requisições simultâneas',
+    ],
+    cover: [1, 2, 3],
+    screens: [
+      ProjectScreen(
+        'assets/projetos/vakinha/1_login.jpg',
+        'Login com e-mail e senha. Quem já entrou vai direto para o cardápio.',
+      ),
+      ProjectScreen(
+        'assets/projetos/vakinha/2_cardapio.jpg',
+        'Cardápio com busca, adição direta pelo "+" e o total da sacola.',
+      ),
+      ProjectScreen(
+        'assets/projetos/vakinha/3_detalhe.jpg',
+        'Detalhe do lanche, com quantidade e preço calculado na hora.',
+      ),
+      ProjectScreen(
+        'assets/projetos/vakinha/4_sacola.jpg',
+        'Sacola com quantidades editáveis, endereço e pagamento na entrega '
+            'em dinheiro, cartão ou Pix.',
+      ),
+    ],
   ),
   Project(
     title: 'Delivery (Android)',
@@ -979,12 +1016,48 @@ const _projectsEn = <Project>[
   Project(
     title: 'Vakinha Burger',
     description:
-        'Burger delivery app built during Dart Week: login, menu from the API, '
-        'item details with quantity and a bag with the total. MVC with Cubit, '
-        'Provider and Dio.',
+        'Burger delivery: menu with search, editable bag, orders with address '
+        'and payment method, and an order history.',
     tags: ['Flutter', 'Cubit', 'Provider', 'Dio'],
     repoUrl: 'https://github.com/JMGatsDev/vakinha_app',
     icon: Icons.lunch_dining,
+    slug: 'vakinha',
+    category: 'PERSONAL PROJECT · BURGER DELIVERY',
+    status: 'UPDATED IN 2026',
+    about:
+        'A burger delivery app: users create an account, pick items from the '
+        'menu, adjust the bag and place the order with an address and a '
+        'pay-on-delivery method. It started at Dart Week and in 2026 gained '
+        'order placement and history, search, a session that renews itself '
+        'and a new look with glass panels.',
+    points: [
+      'MVC with Cubit: each page has a page, controller, state and router, '
+          'with dependencies injected by Provider',
+      'Dio interceptor that renews an expired token and retries the request, '
+          'with tokens encrypted on the device',
+      'Tests for login, menu, orders and token renewal, including '
+          'simultaneous requests',
+    ],
+    cover: [1, 2, 3],
+    screens: [
+      ProjectScreen(
+        'assets/projetos/vakinha/1_login.jpg',
+        'Email and password login. Signed-in users go straight to the menu.',
+      ),
+      ProjectScreen(
+        'assets/projetos/vakinha/2_cardapio.jpg',
+        'Menu with search, quick add with "+" and the bag total.',
+      ),
+      ProjectScreen(
+        'assets/projetos/vakinha/3_detalhe.jpg',
+        'Item details, with quantity and the price updated instantly.',
+      ),
+      ProjectScreen(
+        'assets/projetos/vakinha/4_sacola.jpg',
+        'Bag with editable quantities, address and payment on delivery by '
+            'cash, card or Pix.',
+      ),
+    ],
   ),
   Project(
     title: 'Delivery (Android)',
