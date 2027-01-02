@@ -1,6 +1,8 @@
 // Todo o conteúdo do portfólio fica aqui.
 // Para mudar textos, links ou projetos, edite só este arquivo.
 
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:flutter/material.dart';
 
 class Profile {
@@ -148,7 +150,15 @@ class ProjectScreen {
 }
 
 /// Idioma do site: `false` = português, `true` = inglês. Muda pelo botão PT/EN.
-final english = ValueNotifier(false);
+final english = ValueNotifier(_startsInEnglish());
+
+/// Idioma inicial: `?lang=en` ou `?lang=pt` no endereço (antes do `#`) vence;
+/// sem ele, português só se o navegador estiver em português.
+bool _startsInEnglish() {
+  final lang = Uri.base.queryParameters['lang'];
+  if (lang != null) return lang == 'en';
+  return PlatformDispatcher.instance.locale.languageCode != 'pt';
+}
 
 /// Texto fixo da interface nos dois idiomas.
 String tr(String pt, String en) => english.value ? en : pt;
